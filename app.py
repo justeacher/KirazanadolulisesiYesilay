@@ -153,7 +153,9 @@ def render_activity_card(act: dict):
             for v_rel in videos:
                 v_path = ROOT / v_rel
                 if v_path.exists():
-                    st.video(str(v_path))
+                    _, v_mid, _ = st.columns([1, 3, 1])
+                    with v_mid:
+                        st.video(str(v_path))
                 else:
                     st.info(f"Video dosyası henüz depoya yüklenmemiş: `{v_rel}`")
 
@@ -172,19 +174,75 @@ def render_activity_card(act: dict):
 st.markdown(
     """
     <style>
+    /* Zorunlu acik tema ve yuksek kontrast (karanlik mod bozulmalarini onler) */
+    .stApp {
+        background-color: #F6FAF6 !important;
+        color: #16241B !important;
+    }
+    [data-testid="stHeader"] {
+        background-color: rgba(246, 250, 246, 0.92) !important;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #E9F2EA !important;
+        color: #16241B !important;
+    }
+    [data-testid="stSidebar"] * {
+        color: #16241B !important;
+    }
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp li, .stApp label, .stApp span {
+        color: #16241B;
+    }
+    [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+        color: #143D23 !important;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
+        border-color: #CFE0D2 !important;
+        border-radius: 10px !important;
+    }
     .kvkk-banner {
-        background-color: #EDF3EC;
+        background-color: #E2F0E5 !important;
+        color: #143620 !important;
         border-left: 4px solid #1B6B3A;
         padding: 0.75rem 1rem;
         border-radius: 6px;
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         margin-bottom: 1rem;
+    }
+    .kvkk-banner strong {
+        color: #143620 !important;
     }
     .slogan-box {
         font-style: italic;
-        color: #1B6B3A;
+        color: #1B6B3A !important;
         font-weight: 600;
         font-size: 1.05rem;
+    }
+    /* Buton kontrastlari */
+    button[kind="primary"] {
+        background-color: #1B6B3A !important;
+        color: #FFFFFF !important;
+        border: none !important;
+    }
+    button[kind="primary"] * {
+        color: #FFFFFF !important;
+    }
+    button[kind="secondary"] {
+        background-color: #FFFFFF !important;
+        color: #1B6B3A !important;
+        border: 1px solid #1B6B3A !important;
+    }
+    /* Dikey ve yatay videolari ekrana gore olcekle */
+    div[data-testid="stVideo"] {
+        max-width: 100% !important;
+        margin: 0.5rem auto !important;
+    }
+    div[data-testid="stVideo"] video {
+        max-height: 440px !important;
+        width: 100% !important;
+        object-fit: contain !important;
+        border-radius: 10px !important;
+        background-color: #101A14 !important;
     }
     </style>
     """,
