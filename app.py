@@ -548,11 +548,12 @@ st.markdown(
     }
     /* Video olcekleme (dikey videolarin sayfayi kaplamasini onler) */
     div[data-testid="stVideo"] {
-        max-width: 460px !important;
-        margin: 0.4rem auto !important;
+        max-width: 300px !important;
+        margin: 0.5rem auto !important;
         display: flex !important;
         justify-content: center !important;
     }
+    
     div[data-testid="stVideo"] video {
         max-height: 320px !important;
         width: auto !important;
