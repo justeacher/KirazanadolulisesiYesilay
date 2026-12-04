@@ -559,6 +559,37 @@ st.markdown(
         background-color: #101A14 !important;
     }
 
+
+    /* st.info, st.success, st.warning, st.error ve acilir menu kontrastlari */
+    [data-testid="stAlert"], [data-testid="stNotification"] {
+        background-color: #E8F3EC !important;
+        color: #142419 !important;
+        border: 1px solid #B7D6C0 !important;
+        border-left: 4px solid #157A3D !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stAlert"] *, [data-testid="stNotification"] * {
+        color: #142419 !important;
+    }
+    [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        color: #142419 !important;
+        border-color: #B7D6C0 !important;
+    }
+    [data-baseweb="select"] * {
+        color: #142419 !important;
+    }
+    [data-baseweb="popover"] ul, [role="listbox"] {
+        background-color: #FFFFFF !important;
+        color: #142419 !important;
+    }
+    [role="option"] {
+        background-color: #FFFFFF !important;
+        color: #142419 !important;
+    }
+    [role="option"]:hover {
+        background-color: #E8F3EC !important;
+    }
     /* Mobil / Karekod ziyaretcileri icin duyarli tasarim */
     @media (max-width: 768px) {
         .main .block-container {
