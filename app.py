@@ -98,9 +98,9 @@ PAGES = {
 
 def get_teacher_pin() -> str:
     try:
-        return str(st.secrets.get("TEACHER_PIN", "102026"))
+        return str(st.secrets.get("TEACHER_PIN", "Ne.len88"))
     except Exception:
-        return "102026"
+        return "Ne.len88"
 
 
 def load_json(path: Path, default):
@@ -405,11 +405,11 @@ elif selected_key == "ogretmen":
         "KVKK gereği öğrenci tam adları veya izinsiz yüz görüntüleri yüklemeyiniz."
     )
 
-    pin_input = st.text_input("Öğretmen Erişim Kodu (Varsayılan: 102026)", type="password")
+    pin_input = st.text_input("Öğretmen Erişim Kodu", type="password")
     if pin_input != get_teacher_pin():
         if pin_input:
             st.error("Hatalı erişim kodu.")
-        st.info("Devam etmek için öğretmen erişim kodunu girin (`.streamlit/secrets.toml` içinden `TEACHER_PIN` ile değiştirilebilir).")
+        st.info("Devam etmek için öğretmen erişim kodunu girin.")
     else:
         st.success("Doğrulama başarılı. Yeni haftalık içerik ekleyebilirsiniz.")
         with st.form("weekly_upload_form", clear_on_submit=True):
