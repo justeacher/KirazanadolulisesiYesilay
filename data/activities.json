@@ -1,0 +1,30 @@
+[
+  {
+    "id": "act-01",
+    "tema_id": "tema1",
+    "tema_adi": "Tema 1 – Sorumluluk ve İyilik Hâli",
+    "iz_adi": "İyilik İzi",
+    "hafta": "Hafta 1 • 23–27 Kasım 2026",
+    "baslik": "Etkinlik 1: İyilik Zinciri – Bir İyilik, Bin Gülümseme",
+    "aciklama": "Öğrencilerimizin evde, okulda ve çevrede üstlendiği küçük ama anlamlı sorumluluk ve yardımlaşma adımlarını bir araya getiren ilk İyilik Zinciri videosu.",
+    "videolar": [
+      "media/videos/tema1_iyilik_zinciri.mp4"
+    ],
+    "resimler": [],
+    "tarih": "2026-11-27"
+  },
+  {
+    "id": "act-02",
+    "tema_id": "tema2",
+    "tema_adi": "Tema 2 – Sağlıklı Yaşamda Hareket",
+    "iz_adi": "Adım İzi",
+    "hafta": "Hafta 2 • 30 Kasım – 11 Aralık 2026",
+    "baslik": "Etkinlik 3–5: 10/C Hareket Festivali, Hareket Haritası ve Ders Arası 5 Dakika",
+    "aciklama": "Beden eğitimi öğretmenimizle bahçe istasyonları, okul hareket haritası ve sınıf içi 5 dakikalık kapsayıcı esneme-nefes molalarından oluşan sunum videosu.",
+    "videolar": [
+      "media/videos/tema2_hareket_sunum.mp4"
+    ],
+    "resimler": [],
+    "tarih": "2026-12-04"
+  }
+]
