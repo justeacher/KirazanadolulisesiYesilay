@@ -546,14 +546,20 @@ st.markdown(
         background-color: #FFFFFF !important;
         color: #142419 !important;
     }
-    /* Video olcekleme */
+    /* Video olcekleme (dikey videolarin sayfayi kaplamasini onler) */
     div[data-testid="stVideo"] {
-        max-width: 100% !important;
-        margin: 0.5rem auto !important;
+        max-width: 460px !important;
+        margin: 0.4rem auto !important;
+        display: flex !important;
+        justify-content: center !important;
     }
     div[data-testid="stVideo"] video {
-        max-height: 300px !important;
-        width: 100% !important;
+        max-height: 320px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        display: block !important;
         object-fit: contain !important;
         border-radius: 10px !important;
         background-color: #101A14 !important;
@@ -610,7 +616,7 @@ st.markdown(
             justify-content: center;
         }
         div[data-testid="stVideo"] video {
-            max-height: 360px !important;
+            max-height: 250px !important;
         }
         .yesilay-table-wrap {
             -webkit-overflow-scrolling: touch;
