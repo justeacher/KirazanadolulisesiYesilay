@@ -385,6 +385,20 @@ def navigate_to(page_key: str):
     st.rerun()
 
 
+def _on_sidebar_nav():
+    chosen = st.session_state["nav_radio"]
+    st.session_state["active_page"] = chosen
+    st.session_state["quick_nav_select"] = chosen
+    st.query_params["sayfa"] = chosen
+
+
+def _on_quick_nav():
+    chosen = st.session_state["quick_nav_select"]
+    st.session_state["active_page"] = chosen
+    st.session_state["nav_radio"] = chosen
+    st.query_params["sayfa"] = chosen
+
+
 # --- İzmir Yeşilay Sağlıklı Yaşam Ligi Ortak Tasarım & Tam Açık Tema CSS ---
 st.markdown(
     """
@@ -591,9 +605,18 @@ if qp_page not in PAGES:
     qp_page = "ana"
 
 if "_pending_nav" in st.session_state:
-    st.session_state["nav_radio"] = st.session_state.pop("_pending_nav")
-elif "nav_radio" not in st.session_state:
+    target = st.session_state.pop("_pending_nav")
+    if target not in PAGES:
+        target = "ana"
+    st.session_state["active_page"] = target
+    st.session_state["nav_radio"] = target
+    st.session_state["quick_nav_select"] = target
+elif "active_page" not in st.session_state:
+    st.session_state["active_page"] = qp_page
     st.session_state["nav_radio"] = qp_page
+    st.session_state["quick_nav_select"] = qp_page
+
+selected_key = st.session_state["active_page"]
 
 with st.sidebar:
     if LOGO_PATH.exists():
@@ -602,14 +625,13 @@ with st.sidebar:
     st.caption("Kiraz Anadolu Lisesi • 10/C | İzmir Yeşilay Sağlıklı Yaşam Ligi (2026–2027)")
 
     page_keys = list(PAGES.keys())
-    selected_key = st.radio(
+    st.radio(
         "Bölümler",
         options=page_keys,
         key="nav_radio",
         format_func=lambda k: PAGES[k],
+        on_change=_on_sidebar_nav,
     )
-    if selected_key != qp_page:
-        st.query_params["sayfa"] = selected_key
 
     st.divider()
     st.markdown("🏫 [Kiraz Anadolu Lisesi](https://kirazal.meb.k12.tr/)  \n🔗 [İzmir Yeşilay Sağlıklı Yaşam Ligi](https://izmiryesilaysaglikliyasamligi.com/)")
@@ -644,15 +666,13 @@ st.markdown(
 # Mobilde yan menuyu acmadan tek dokunusla bolum gecisi
 qn_col1, qn_col2 = st.columns([3, 1], vertical_alignment="bottom")
 with qn_col1:
-    quick_choice = st.selectbox(
+    st.selectbox(
         "📱 Hızlı Menü (Bölümler)",
         options=page_keys,
-        index=page_keys.index(selected_key),
         format_func=lambda k: PAGES[k],
         key="quick_nav_select",
+        on_change=_on_quick_nav,
     )
-    if quick_choice != selected_key:
-        navigate_to(quick_choice)
 with qn_col2:
     if selected_key != "ana":
         if st.button("🏠 Ana Sayfa", use_container_width=True, key="quick_home_btn"):
