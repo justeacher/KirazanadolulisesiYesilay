@@ -552,7 +552,7 @@ st.markdown(
         margin: 0.5rem auto !important;
     }
     div[data-testid="stVideo"] video {
-        max-height: 430px !important;
+        max-height: 300px !important;
         width: 100% !important;
         object-fit: contain !important;
         border-radius: 10px !important;
