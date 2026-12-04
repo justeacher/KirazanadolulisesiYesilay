@@ -15,7 +15,7 @@ st.set_page_config(
     page_title="Geleceğe İz Bırak • Kiraz Anadolu Lisesi 10/C",
     page_icon="🌱",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 ROOT = Path(__file__).parent
@@ -544,6 +544,42 @@ st.markdown(
         border-radius: 10px !important;
         background-color: #101A14 !important;
     }
+
+    /* Mobil / Karekod ziyaretcileri icin duyarli tasarim */
+    @media (max-width: 768px) {
+        .main .block-container {
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            padding-top: 1rem !important;
+        }
+        .yesilay-hero {
+            padding: 1rem 1rem !important;
+            text-align: center !important;
+        }
+        .yesilay-hero h1 {
+            font-size: 1.32rem !important;
+            line-height: 1.25 !important;
+        }
+        [data-testid="stImage"] {
+            display: flex;
+            justify-content: center;
+        }
+        div[data-testid="stVideo"] video {
+            max-height: 360px !important;
+        }
+        .yesilay-table-wrap {
+            -webkit-overflow-scrolling: touch;
+        }
+        .yesilay-table {
+            font-size: 0.84rem !important;
+        }
+        .yesilay-table th, .yesilay-table td {
+            padding: 0.5rem 0.6rem !important;
+        }
+        button {
+            min-height: 44px !important;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -604,6 +640,24 @@ st.markdown(
     '<div class="kvkk-banner">🔒 <strong>KVKK Dostu Dijital Portfolyo:</strong> Bu sayfada öğrenci adı, kimlik bilgisi, çerez veya ziyaretçi takibi bulunmaz. Tüm içerikler okul onaylıdır.</div>',
     unsafe_allow_html=True,
 )
+
+# Mobilde yan menuyu acmadan tek dokunusla bolum gecisi
+qn_col1, qn_col2 = st.columns([3, 1], vertical_alignment="bottom")
+with qn_col1:
+    quick_choice = st.selectbox(
+        "📱 Hızlı Menü (Bölümler)",
+        options=page_keys,
+        index=page_keys.index(selected_key),
+        format_func=lambda k: PAGES[k],
+        key="quick_nav_select",
+    )
+    if quick_choice != selected_key:
+        navigate_to(quick_choice)
+with qn_col2:
+    if selected_key != "ana":
+        if st.button("🏠 Ana Sayfa", use_container_width=True, key="quick_home_btn"):
+            navigate_to("ana")
+
 
 # --- Page Routing ---
 if selected_key == "ana":
