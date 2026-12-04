@@ -546,19 +546,19 @@ st.markdown(
         background-color: #FFFFFF !important;
         color: #142419 !important;
     }
-    /* Video olcekleme (dikey videolarin sayfayi kaplamasini onler) */
-    div[data-testid="stVideo"] {
-        max-width: 300px !important;
-        margin: 0.5rem auto !important;
-        display: flex !important;
-        justify-content: center !important;
+    /* Video olcekleme (tum Streamlit surumlerinde kesin boyut siniri) */
+    .stApp [data-testid="stVideo"],
+    .stApp [data-testid="stElementContainer"]:has(video) {
+        max-width: 460px !important;
+        margin: 0.4rem auto !important;
     }
-    
-    div[data-testid="stVideo"] video {
+    .stApp [data-testid="stElementContainer"] video,
+    .stApp [data-testid="stVideo"] video,
+    .stApp video {
+        height: 320px !important;
         max-height: 320px !important;
         width: auto !important;
         max-width: 100% !important;
-        height: auto !important;
         margin: 0 auto !important;
         display: block !important;
         object-fit: contain !important;
@@ -616,8 +616,11 @@ st.markdown(
             display: flex;
             justify-content: center;
         }
-        div[data-testid="stVideo"] video {
-            max-height: 250px !important;
+        .stApp [data-testid="stElementContainer"] video,
+        .stApp [data-testid="stVideo"] video,
+        .stApp video {
+            height: 240px !important;
+            max-height: 240px !important;
         }
         .yesilay-table-wrap {
             -webkit-overflow-scrolling: touch;
