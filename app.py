@@ -260,6 +260,17 @@ def make_qr_bytes(url: str) -> bytes:
     return buf.getvalue()
 
 
+
+def get_sapling_photo() -> Path | None:
+    for cand in [
+        IMAGE_DIR / "fidan_hazirlik.jpg",
+        IMAGE_DIR / "WhatsApp Image 2026-12-01 at 00.43.03 (3).jpeg",
+        ROOT / "assets" / "fidan_hazirlik.jpg",
+    ]:
+        if cand.exists():
+            return cand
+    return None
+
 def render_html_table(headers: list[str], rows: list[list[str]]):
     th_html = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
     tr_html = ""
@@ -297,7 +308,7 @@ def render_theme_plan_box(theme_id: str):
 def render_word_summary_box(word_data: dict | None = None):
     wd = word_data or DEFAULT_WORD_SUMMARY
     with st.container(border=True):
-        st.markdown("### 📄 Etkinlik ve Farkındalık Raporu (Word Özeti)")
+        st.markdown("### 📄 Etkinlik ve Farkındalık Raporu")
         st.caption("T.C. Millî Eğitim Bakanlığı • İzmir Yeşilay Sağlıklı Yaşam Ligi")
         c1, c2 = st.columns(2)
         c1.markdown(f"**Okul:** {wd.get('okul', '-')}")
@@ -370,7 +381,7 @@ def render_activity_with_plan(act: dict):
 
 def navigate_to(page_key: str):
     st.query_params["sayfa"] = page_key
-    st.session_state["nav_radio"] = page_key
+    st.session_state["_pending_nav"] = page_key
     st.rerun()
 
 
@@ -543,7 +554,9 @@ qp_page = st.query_params.get("sayfa", "ana")
 if qp_page not in PAGES:
     qp_page = "ana"
 
-if "nav_radio" not in st.session_state:
+if "_pending_nav" in st.session_state:
+    st.session_state["nav_radio"] = st.session_state.pop("_pending_nav")
+elif "nav_radio" not in st.session_state:
     st.session_state["nav_radio"] = qp_page
 
 with st.sidebar:
@@ -563,17 +576,17 @@ with st.sidebar:
         st.query_params["sayfa"] = selected_key
 
     st.divider()
-    st.markdown("🔗 [İzmir Yeşilay Sağlıklı Yaşam Ligi](https://izmiryesilaysaglikliyasamligi.com/)")
+    st.markdown("🏫 [Kiraz Anadolu Lisesi](https://kirazal.meb.k12.tr/)  \n🔗 [İzmir Yeşilay Sağlıklı Yaşam Ligi](https://izmiryesilaysaglikliyasamligi.com/)")
     st.caption("🔒 Bu sitede kişisel veri, çerez veya konum takibi toplanmaz.")
 
 activities = load_json(DATA_FILE, [])
 trees = load_json(TREES_FILE, [])
 
 # --- Yeşilay Ortak Hero Üst Alanı ---
-h_col1, h_col2 = st.columns([1, 5.2], vertical_alignment="center")
+h_col1, h_col2 = st.columns([1.25, 5], vertical_alignment="center")
 with h_col1:
     if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=115)
+        st.image(str(LOGO_PATH), width=150)
 with h_col2:
     st.markdown(
         """
@@ -581,6 +594,7 @@ with h_col2:
             <div style="font-size:0.85rem; opacity:0.9; letter-spacing:0.5px;">İZMİR YEŞİLAY SAĞLIKLI YAŞAM LİGİ · 2026–2027 · KİRAZ ANADOLU LİSESİ</div>
             <h1 style="margin:0.2rem 0 0.3rem 0; font-size:1.85rem;">GELECEĞE İZ BIRAK — 10/C</h1>
             <div style="font-size:1.02rem; font-style:italic;">“Daha sağlıklı, daha güçlü yarınlar.” · Sağlıklı birey, güçlü gelecek, bilinçli toplum.</div>
+            <div style="margin-top:0.45rem; font-size:0.9rem;">🏫 <a href="https://kirazal.meb.k12.tr/" target="_blank" style="color:#E3F6E8; text-decoration:underline;">Kiraz Anadolu Lisesi Resmî Sitesi</a> &nbsp;|&nbsp; 🔗 <a href="https://izmiryesilaysaglikliyasamligi.com/" target="_blank" style="color:#E3F6E8; text-decoration:underline;">İzmir Yeşilay Sağlıklı Yaşam Ligi</a></div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -604,19 +618,10 @@ if selected_key == "ana":
     k3.metric("Etkinlik Fotoğrafı", total_imgs)
     k4.metric("Dere Kenarı Canlı Fidan", f"{alive_trees} / {len(trees)}")
 
-    st.markdown("#### 🧭 Proje Akış Planı (4 Ana Aşama)")
-    p_cols = st.columns(4)
-    for idx, (p_title, p_date, p_desc) in enumerate(PHASES):
-        with p_cols[idx]:
-            with st.container(border=True):
-                st.markdown(f"**{p_title}**")
-                st.caption(f"📅 {p_date}")
-                st.write(p_desc)
-
     st.markdown("#### 📅 10 Adımlı Yıllık Uygulama Takvimi")
     render_html_table(["Adım", "Dönem", "Çalışma"], ROADMAP_STEPS)
 
-    st.markdown("#### 📄 İlk Etkinlik Videosu ve Etkinlik Dosyası (Word Özeti)")
+    st.markdown("#### 📄 İlk Etkinlik Videosu ve Etkinlik Raporu")
     home_col_vid, home_col_word = st.columns([1.15, 1], gap="large")
     with home_col_vid:
         with st.container(border=True):
@@ -659,10 +664,14 @@ elif selected_key in THEME_MAP:
     if not filtered:
         col_empty, col_plan = st.columns([1.2, 1], gap="large")
         with col_empty:
-            st.info(
-                "Bu tema için henüz video veya fotoğraf eklenmedi. "
-                "Etkinlik tamamlandığında **👩‍🏫 Öğretmen Haftalık Ekleme** sekmesinden yükleyebilirsiniz."
-            )
+            if selected_key == "tema4" and get_sapling_photo():
+                with st.container(border=True):
+                    st.image(str(get_sapling_photo()), caption="10/C Dere Kenarı Yeşil Koridor için hazırlanan fidanlarımız", use_container_width=True)
+            else:
+                st.info(
+                    "Bu tema için henüz video veya fotoğraf eklenmedi. "
+                    "Etkinlik tamamlandığında **👩‍🏫 Öğretmen Haftalık Ekleme** sekmesinden yükleyebilirsiniz."
+                )
         with col_plan:
             render_theme_plan_box(selected_key)
     else:
@@ -675,6 +684,13 @@ elif selected_key == "agac":
         "Kiraz ilçesinde yerli türlerle oluşturulan **10/C Yeşil Koridoru** fidanları isimsiz numaralarla takip edilir. "
         "Her fidan için tek cümlelik bir sağlıklı yaşam sözü kaydedilir."
     )
+
+    sapling_img = get_sapling_photo()
+    if sapling_img:
+        with st.container(border=True):
+            _, s_mid, _ = st.columns([1, 2.2, 1])
+            with s_mid:
+                st.image(str(sapling_img), caption="10/C Dere Kenarı Yeşil Koridor dikimi için hazırlanan fidanlarımız", use_container_width=True)
 
     col_list, col_plan = st.columns([1.35, 1], gap="large")
     with col_list:
@@ -800,7 +816,7 @@ elif selected_key == "ogretmen":
             aciklama_str = st.text_area("Kısa Açıklama (İsimsiz)", placeholder="Etkinliğin amacı ve öne çıkan çıktılar...")
             up_videos = st.file_uploader("Video Yükle (.mp4, .mov, .webm)", type=["mp4", "mov", "webm"], accept_multiple_files=True)
             up_images = st.file_uploader("Fotoğraf / Afiş Yükle (.jpg, .jpeg, .png, .webp)", type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True)
-            up_docs = st.file_uploader("Etkinlik Word Dosyası Ekle (.docx, isteğe bağlı)", type=["docx"], accept_multiple_files=True)
+            up_docs = st.file_uploader("Etkinlik Rapor Dosyası Ekle (.docx, isteğe bağlı)", type=["docx"], accept_multiple_files=True)
             submitted = st.form_submit_button("Etkinliği Yayınla", type="primary")
 
         if submitted:
