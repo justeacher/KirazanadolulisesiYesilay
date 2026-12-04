@@ -23,10 +23,12 @@ DATA_FILE = ROOT / "data" / "activities.json"
 TREES_FILE = ROOT / "data" / "trees.json"
 VIDEO_DIR = ROOT / "media" / "videos"
 IMAGE_DIR = ROOT / "media" / "images"
+DOCS_DIR = ROOT / "media" / "docs"
 LOGO_PATH = ROOT / "assets" / "logo.png"
 
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+DOCS_DIR.mkdir(parents=True, exist_ok=True)
 (ROOT / "data").mkdir(parents=True, exist_ok=True)
 
 THEMES = [
@@ -37,6 +39,18 @@ THEMES = [
         "simge": "🔗",
         "donem": "23–27 Kasım 2026",
         "ozet": "İyilik Zinciri, Teşekkür Kutusu ve Sağlıklı Yaşam Dedektifleri ile okul içi dayanışma.",
+        "amac": "Öğrencilerin dayanışma, nezaket, aidiyet, sorumluluk ve okul yaşamına olumlu katkı becerilerini geliştirmek.",
+        "etkinlikler": [
+            "Etkinlik 1: İyilik Zinciri – Bir İyilik, Bin Gülümseme (Renkli kâğıt şeritleri, Teşekkür Kutusu)",
+            "Etkinlik 2: Sağlıklı Yaşam Dedektifleri (4 gözlem grubu, okul imkânları analizi ve en az 1 öneri uygulaması)",
+        ],
+        "adimlar": [
+            "Her öğrenci kimseyi ifşa etmeden küçük ve gerçekçi bir iyilik hedefi seçer.",
+            "Hedefler renkli şeritlere yazılarak sınıfın İyilik Zinciri oluşturulur ve panoda sergilenir.",
+            "Koridora konan Teşekkür Kutusu ile haftalık isimsiz teşekkür notları paylaşılır.",
+            "Dedektif grupları çevre, dinlenme, hareket ve iletişim alanlarını gözlemleyip çözüm önerisi uygular.",
+        ],
+        "kanit": "İyilik Zinciri panosu, Teşekkür Kutusu not sayısı, 10/C Sağlıklı Okul Gözlem Raporu ve öncesi-sonrası fotoğraflar.",
     },
     {
         "id": "tema2",
@@ -45,6 +59,19 @@ THEMES = [
         "simge": "👣",
         "donem": "30 Kasım – 11 Aralık 2026",
         "ozet": "10/C Hareket Festivali, Okul Hareket Haritası ve Ders Arası 5 Dakika akran liderliği.",
+        "amac": "Hareketi günlük yaşamın doğal, güvenli, eğlenceli ve kapsayıcı bir parçası olarak desteklemek.",
+        "etkinlikler": [
+            "Etkinlik 3: 10/C Hareket Festivali (4 istasyon: denge/koordinasyon, zekâ-hareket, takım iş birliği, ritim)",
+            "Etkinlik 4: Okulumuzun Hareket Haritası (Güvenli yürüyüş rotaları, QR'lı dijital harita)",
+            "Etkinlik 5: Ders Arası 5 Dakika (Ekipmansız esneme-nefes molaları ve diğer sınıflara akran tanıtımı)",
+        ],
+        "adimlar": [
+            "Beden eğitimi öğretmeni eşliğinde güvenli bahçe/salon alanında 4 istasyon kurulur.",
+            "Hız veya güç yarışı yerine katılım, sunuculuk ve zaman tutma gibi eşdeğer rollerle herkes katılır.",
+            "Okul krokisi üzerinde güvenli yürüyüş ve mola alanları işaretlenerek Hareket Haritası hazırlanır.",
+            "Oturarak da yapılabilen 5 dakikalık mola kartları hazırlanıp gönüllü öğrencilerle diğer sınıflara tanıtılır.",
+        ],
+        "kanit": "Hareket istasyonları, isimsiz katılım sayımı, Okul Hareket Haritası, mola kartı seti ve sunum videosu.",
     },
     {
         "id": "tema3",
@@ -53,6 +80,18 @@ THEMES = [
         "simge": "🚩",
         "donem": "14–31 Aralık 2026",
         "ozet": "Bilgi yarışması, Karar Labirenti, akran eğitimi stantları ve QR İz Avı.",
+        "amac": "Sağlıklı yaşam mesajlarını festival, akran öğrenmesi ve okul topluluğuna açık etkinliklerle yaygınlaştırmak.",
+        "etkinlikler": [
+            "Etkinlik 6: 10/C YeşilFest – Sağlıklı Yaşam Şenliği (4 stant, Karar Labirenti, QR İz Avı ve İz Pasaportu)",
+            "Etkinlik 7: Bir Sınıf, Bir Festival Videosu (1–2 dakikalık kısa tanıtım filmi)",
+        ],
+        "adimlar": [
+            "4 stant kurulur: Bilgi Yarışması, Karar Labirenti, Çevrimdışı/Akıl Oyunları ve Yeşil Sahne.",
+            "Ziyaretçiler kâğıt İz Pasaportu ile 6 istasyonu gezip QR görevlerini tamamlar.",
+            "Korkutucu veya suçlayıcı dil kullanılmadan pozitif alternatifler sunulur.",
+            "Etkinlik sonunda ziyaretçilerden 2 soruluk isimsiz geri bildirim alınır.",
+        ],
+        "kanit": "Stant materyalleri, ziyaretçi ve sınıf sayısı, geri bildirim özeti ve festival videosu.",
     },
     {
         "id": "tema4",
@@ -61,6 +100,20 @@ THEMES = [
         "simge": "🌿",
         "donem": "11 Kasım 2026 – Mayıs 2027",
         "ozet": "Dere Kenarı Yeşil Koridor fidan dikimi, Tohumdan Yarınlara köşesi, 2036 Zaman Kapsülü ve Miras Devri.",
+        "amac": "Öğrencilerin geleceğe yönelik olumlu hedefler geliştirmelerini ve okulda/ilçede sürdürülebilir, kalıcı bir iz bırakmalarını sağlamak.",
+        "etkinlikler": [
+            "Etkinlik 8: Dere Kenarı Yeşil Koridor (Kiraz) – '[N] Ağaç, [N] Söz' Kampanyası",
+            "Etkinlik 9: Tohumdan Yarınlara – 10/C Yeşil Yaşam Köşesi",
+            "Etkinlik 10: 2036 Yılına Mektup (Zaman Kapsülü)",
+            "Etkinlik 11: Miras Devri (9. sınıflara devir töreni)",
+        ],
+        "adimlar": [
+            "Resmî izinler alınarak Kiraz ilçesinde dere kenarına yerli türler (Kızılağaç, Söğüt, Çınar vb.) dikilir.",
+            "Her ağaca 10/C-01 gibi numara verilir ve sağlıklı yaşam sözü eşleştirilir; Mart ve Mayıs'ta yaşama oranı ölçülür.",
+            "Okul içinde bitki köşesi oluşturulur ve 2036 mezuniyet buluşması için zaman kapsülü hazırlanır.",
+            "Proje sonunda bitki köşesi, ağaç takip dosyası ve oyun kütüphanesi 9. sınıflara devredilir.",
+        ],
+        "kanit": "Kurum izinleri, numaralı ağaç takip çizelgesi, yaşama oranı raporu, zaman kapsülü ve devir tutanağı.",
     },
     {
         "id": "tema5",
@@ -69,6 +122,17 @@ THEMES = [
         "simge": "🎨",
         "donem": "8–19 Şubat 2027",
         "ozet": "QR kodlu Konuşan Sergi ve Bir Mesaj, Bir Sahne Forum Tiyatrosu.",
+        "amac": "Sanatı yaratıcı ifade, akran paylaşımı ve sağlıklı yaşam farkındalığı için kullanmak.",
+        "etkinlikler": [
+            "Etkinlik 12: Sağlıklı Yaşamın Renkleri – Konuşan Sergi (QR kodlu sesli/yazılı açıklamalar)",
+            "Etkinlik 13: Bir Mesaj, Bir Sahne – Forum Tiyatrosu (5–7 dakikalık etkileşimli kısa drama)",
+        ],
+        "adimlar": [
+            "Öğrenciler resim, afiş, fotoğraf, şiir veya kısa metin türlerinde özgün eserler üretir.",
+            "Her eserin yanına yerleştirilen QR kod, eserin sesli/yazılı açıklamasını açar.",
+            "Forum Tiyatrosu'nda oyun ikinci kez oynanırken izleyiciler 'dur' diyerek farklı bir sağlıklı seçim dener.",
+        ],
+        "kanit": "Öğrenci sanat sergisi, QR kodlu dijital sergi sayfası, drama senaryosu ve izleyici geri bildirimi.",
     },
     {
         "id": "tema6",
@@ -77,9 +141,53 @@ THEMES = [
         "simge": "⚖️",
         "donem": "22–26 Şubat 2027",
         "ozet": "Çevrimdışı Kulüp, Telefonsuz Masa Köşeleri ve Dijital Denge Sözleşmesi.",
+        "amac": "Öğrencilerin teknoloji kullanımını yasaklarla değil, bilinçli ve amaçlı seçimlerle yönetmelerini desteklemek.",
+        "etkinlikler": [
+            "Etkinlik 14: Bir Saat Telefonsuz, Bir Saat Hayatın İçinde (Çevrimdışı Kulüp & Telefonsuz Masa Köşeleri)",
+            "Etkinlik 15: Dijital Denge Sözleşmesi ('Teknolojiyi Biz Yönetiriz' panosu ve 3 kişisel hedef)",
+        ],
+        "adimlar": [
+            "Gönüllü katılımla sınıfta ve ilçe ortak alanlarında masa oyunu, kitap, bulmaca ve sohbet köşeleri kurulur.",
+            "Telefonlar zorla toplanmaz, kimsenin ekran süresi sorgulanmaz.",
+            "Her öğrenci kendisi için 3 küçük ve ulaşılabilir dijital denge hedefi belirleyip bir hafta sonra değerlendirir.",
+        ],
+        "kanit": "Çevrimdışı oyun kütüphanesi envanteri, Telefonsuz Masa Köşesi fotoğrafları ve toplu hedef sonuçları.",
     },
 ]
 THEME_MAP = {t["id"]: t for t in THEMES}
+
+ROADMAP_STEPS = [
+    {"Adım": "1. Başlangıç", "Dönem": "7–13 Kasım 2026", "Çalışma": "Proje tanıtımı, başlangıç anketi, 7 öğrenci ekibinin kurulması, logo/slogan oylaması"},
+    {"Adım": "2. İlk Dikim", "Dönem": "11–13 Kasım 2026", "Çalışma": "Millî Ağaçlandırma Günü – Dere Kenarı Yeşil Koridor ilk fidan dikimi ve numaralandırma"},
+    {"Adım": "3. Kimlik & QR", "Dönem": "16–20 Kasım 2026", "Çalışma": "İz Haritası panosu, afişler ve KVKK dostu QR altyapısının kurulması"},
+    {"Adım": "4. Tema 1", "Dönem": "23–27 Kasım 2026", "Çalışma": "İyilik Zinciri, Teşekkür Kutusu ve Sağlıklı Yaşam Dedektifleri gözlem raporu"},
+    {"Adım": "5. Tema 2", "Dönem": "30 Kas–11 Ara 2026", "Çalışma": "10/C Hareket Festivali, Okul Hareket Haritası ve Ders Arası 5 Dakika"},
+    {"Adım": "6. Tema 3", "Dönem": "14–31 Aralık 2026", "Çalışma": "YeşilFest, Karar Labirenti, QR İz Avı ve Festival Tanıtım Videosu"},
+    {"Adım": "7. Tema 4 & Bildirge", "Dönem": "4–22 Ocak 2027", "Çalışma": "Bitki köşesi, 2036 Zaman Kapsülü, ağaç ilk izleme ve Kiraz Gençlik Bildirgesi"},
+    {"Adım": "8. Tema 5", "Dönem": "8–19 Şubat 2027", "Çalışma": "Konuşan Sergi (QR sesli/yazılı) ve Forum Tiyatrosu"},
+    {"Adım": "9. Tema 6", "Dönem": "22–26 Şubat 2027", "Çalışma": "Çevrimdışı Kulüp, Telefonsuz Masa Köşeleri ve Dijital Denge Sözleşmesi"},
+    {"Adım": "10. Ölçüm & Final", "Dönem": "Mart–Mayıs 2027", "Çalışma": "Bitiş anketi, yaşama oranı raporu, 90 sn kapanış filmi ve 9. sınıflara Miras Devri"},
+]
+
+DEFAULT_WORD_SUMMARY = {
+    "okul": "Kiraz Anadolu Lisesi",
+    "takim": "Kiraz fedaileri",
+    "tema": "İyilik bulaşıcıdır (Tema 1 – Sorumluluk ve İyilik Hâli)",
+    "tarih": "23–27 / 11 / 2026",
+    "hedef_kitle": "Kiraz Anadolu Lisesi Öğrencileri ve Öğretmenleri",
+    "duzenleyen": "Zerrin SAÇAN",
+    "uygulayan": "10/C Sınıfı Öğrencileri",
+    "etkinlik_adi": "İyilik Zinciri – Bir İyilik, Bin Gülümseme",
+    "amac": "Öğrencilerin dayanışma, nezaket, aidiyet, sorumluluk ve okul yaşamına olumlu katkı becerilerini geliştirmek.",
+    "malzemeler": "Renkli kâğıt şeritleri, kalem, pano veya ip, yapıştırıcı, görev kartları.",
+    "basamaklar": [
+        "Sınıfta etkinliğin amacı açıklanarak küçük ve gerçekçi iyilik davranışları görünür kılındı.",
+        "Her öğrenci başkasının mahremiyetini ihlal etmeden bir iyilik hedefi seçip renkli şeritlere yazdı (isim zorunlu tutulmadı).",
+        "Şeritler birbirine eklenerek sınıfın İyilik Zinciri oluşturuldu ve okulda sergilendi.",
+        "Sınıfa/koridora Teşekkür Kutusu kondu; öğrenci ve öğretmenler isimsiz teşekkür notları bıraktı.",
+    ],
+    "kanit": "Sınıf/koridor panosu, iyilik hedefi kartları, Teşekkür Kutusu not sayısı ve kısa etkinlik değerlendirmesi.",
+}
 
 PAGES = {
     "ana": "🏠 Ana Sayfa & İz Haritası",
@@ -139,42 +247,102 @@ def make_qr_bytes(url: str) -> bytes:
     return buf.getvalue()
 
 
-def render_activity_card(act: dict):
+def render_theme_plan_box(theme_id: str, compact: bool = False):
+    t = THEME_MAP.get(theme_id)
+    if not t:
+        return
     with st.container(border=True):
-        st.markdown(f"**{act.get('hafta', '')}** · `{act.get('iz_adi', '')}`")
-        st.subheader(act.get("baslik", "Etkinlik"))
-        if act.get("aciklama"):
-            st.write(act["aciklama"])
+        st.markdown(f"### 📋 Tema Planı: {t['simge']} {t['iz']}")
+        st.caption(f"📅 **Dönem:** {t['donem']}")
+        st.markdown(f"**Amaç:** {t['amac']}")
+        st.markdown("**Planlanan Etkinlikler:**")
+        for et in t["etkinlikler"]:
+            st.markdown(f"- {et}")
+        if not compact:
+            st.markdown("**Uygulama Adımları:**")
+            for idx, adim in enumerate(t["adimlar"], 1):
+                st.markdown(f"{idx}. {adim}")
+        st.markdown(f"**Beklenen Ürün / Kanıt:** {t['kanit']}")
 
-        videos = act.get("videolar", [])
-        images = act.get("resimler", [])
 
-        if videos:
-            for v_rel in videos:
-                v_path = ROOT / v_rel
-                if v_path.exists():
-                    _, v_mid, _ = st.columns([1, 3, 1])
-                    with v_mid:
-                        st.video(str(v_path))
+def render_word_summary_box(word_data: dict | None = None):
+    wd = word_data or DEFAULT_WORD_SUMMARY
+    with st.container(border=True):
+        st.markdown("### 📄 Etkinlik ve Farkındalık Raporu (Word Özeti)")
+        st.caption("T.C. Millî Eğitim Bakanlığı • Yeşilay İzmir Sağlıklı Yaşam Ligi")
+        c1, c2 = st.columns(2)
+        c1.markdown(f"**Okul:** {wd.get('okul', '-')}")
+        c1.markdown(f"**Takım Adı:** {wd.get('takim', '-')}")
+        c1.markdown(f"**Tarih:** {wd.get('tarih', '-')}")
+        c2.markdown(f"**Tema:** {wd.get('tema', '-')}")
+        c2.markdown(f"**Düzenleyen:** {wd.get('duzenleyen', '-')}")
+        c2.markdown(f"**Uygulayan:** {wd.get('uygulayan', '-')}")
+        st.markdown(f"**Etkinlik:** {wd.get('etkinlik_adi', '-')}")
+        st.markdown(f"**Amaç:** {wd.get('amac', '-')}")
+        if wd.get("basamaklar"):
+            st.markdown("**Uygulama Basamakları:**")
+            for idx, b in enumerate(wd["basamaklar"], 1):
+                st.markdown(f"{idx}. {b}")
+        st.markdown(f"**Beklenen Ürün/Kanıt:** {wd.get('kanit', '-')}")
+
+
+def render_activity_media_only(act: dict):
+    st.markdown(f"**{act.get('hafta', '')}** · `{act.get('iz_adi', '')}`")
+    st.subheader(act.get("baslik", "Etkinlik"))
+    if act.get("aciklama"):
+        st.write(act["aciklama"])
+
+    videos = act.get("videolar", [])
+    images = act.get("resimler", [])
+    docs = act.get("dokumanlar", [])
+
+    if videos:
+        for v_rel in videos:
+            v_path = ROOT / v_rel
+            if v_path.exists():
+                st.video(str(v_path))
+            else:
+                st.info(f"Video dosyası henüz depoya yüklenmemiş: `{v_rel}`")
+
+    if images:
+        cols = st.columns(min(2, len(images)))
+        for idx, img_rel in enumerate(images):
+            img_path = ROOT / img_rel
+            with cols[idx % len(cols)]:
+                if img_path.exists():
+                    st.image(str(img_path), use_container_width=True)
                 else:
-                    st.info(f"Video dosyası henüz depoya yüklenmemiş: `{v_rel}`")
+                    st.info(f"Görsel bulunamadı: `{img_rel}`")
 
-        if images:
-            cols = st.columns(min(3, len(images)))
-            for idx, img_rel in enumerate(images):
-                img_path = ROOT / img_rel
-                with cols[idx % len(cols)]:
-                    if img_path.exists():
-                        st.image(str(img_path), use_container_width=True)
-                    else:
-                        st.info(f"Görsel bulunamadı: `{img_rel}`")
+    if docs:
+        for d_rel in docs:
+            d_path = ROOT / d_rel
+            if d_path.exists():
+                with open(d_path, "rb") as df:
+                    st.download_button(
+                        label=f"📄 Word / Rapor İndir ({d_path.name})",
+                        data=df.read(),
+                        file_name=d_path.name,
+                        key=f"doc_{act.get('id', '')}_{d_path.name}",
+                    )
+
+
+def render_activity_with_plan(act: dict):
+    with st.container(border=True):
+        col_media, col_plan = st.columns([1.25, 1], gap="large")
+        with col_media:
+            render_activity_media_only(act)
+        with col_plan:
+            if act.get("word_ozet"):
+                render_word_summary_box(act["word_ozet"])
+            else:
+                render_theme_plan_box(act.get("tema_id", "tema1"), compact=False)
 
 
 # --- CSS (local only, zero external CDN) ---
 st.markdown(
     """
     <style>
-    /* Zorunlu acik tema ve yuksek kontrast (karanlik mod bozulmalarini onler) */
     .stApp {
         background-color: #F6FAF6 !important;
         color: #16241B !important;
@@ -218,7 +386,6 @@ st.markdown(
         font-weight: 600;
         font-size: 1.05rem;
     }
-    /* Buton kontrastlari */
     button[kind="primary"] {
         background-color: #1B6B3A !important;
         color: #FFFFFF !important;
@@ -232,7 +399,6 @@ st.markdown(
         color: #1B6B3A !important;
         border: 1px solid #1B6B3A !important;
     }
-    /* Dikey ve yatay videolari ekrana gore olcekle */
     div[data-testid="stVideo"] {
         max-width: 100% !important;
         margin: 0.5rem auto !important;
@@ -308,7 +474,24 @@ if selected_key == "ana":
     k3.metric("Etkinlik Fotoğrafı", total_imgs)
     k4.metric("Dere Kenarı Canlı Fidan", f"{alive_trees} / {len(trees)}")
 
-    st.markdown("#### Altı Tema Yolculuğu")
+    st.markdown("#### 🧭 Proje Yol Haritası (Adım Adım Uygulama Takvimi)")
+    with st.expander("2026–2027 Yıllık Proje Adımlarını Görüntüle (10 Aşama)", expanded=True):
+        st.dataframe(pd.DataFrame(ROADMAP_STEPS), use_container_width=True, hide_index=True)
+
+    st.markdown("#### 📄 İlk Etkinlik Dosyası (Word Özeti) ve Öne Çıkan Video")
+    home_col_vid, home_col_word = st.columns([1.15, 1], gap="large")
+    with home_col_vid:
+        with st.container(border=True):
+            if activities:
+                # İlk veya en güncel etkinliği öne çıkar
+                featured = activities[0]
+                render_activity_media_only(featured)
+            else:
+                st.info("Henüz etkinlik eklenmedi.")
+    with home_col_word:
+        render_word_summary_box(DEFAULT_WORD_SUMMARY)
+
+    st.markdown("#### 🧩 Altı Tema Yolculuğu")
     t_cols = st.columns(3)
     for idx, t in enumerate(THEMES):
         count = sum(1 for a in activities if a.get("tema_id") == t["id"])
@@ -321,29 +504,32 @@ if selected_key == "ana":
                 st.caption(f"📁 Eklenen içerik: **{count}**")
 
     st.divider()
-    st.subheader("🎬 Son Eklenen Haftalık Etkinlikler")
+    st.subheader("🎬 Tüm Haftalık Etkinlikler ve Tema Planları")
     if not activities:
         st.info("Henüz etkinlik eklenmedi. Öğretmen panelinden ilk içeriği ekleyebilirsiniz.")
     else:
         for act in reversed(activities):
-            render_activity_card(act)
+            render_activity_with_plan(act)
 
 elif selected_key in THEME_MAP:
     t = THEME_MAP[selected_key]
     st.subheader(f"{t['simge']} {t['ad']} ({t['iz']})")
     st.caption(f"Önerilen Uygulama Dönemi: {t['donem']}")
-    st.write(t["ozet"])
     st.divider()
 
     filtered = [a for a in activities if a.get("tema_id") == selected_key]
     if not filtered:
-        st.info(
-            "Bu tema için henüz video veya fotoğraf eklenmedi. "
-            "Etkinlik tamamlandığında **Öğretmen Haftalık Ekleme** sekmesinden yükleyebilirsiniz."
-        )
+        col_empty, col_plan = st.columns([1.2, 1], gap="large")
+        with col_empty:
+            st.info(
+                "Bu tema için henüz video veya fotoğraf eklenmedi. "
+                "Etkinlik tamamlandığında **👩‍🏫 Öğretmen Haftalık Ekleme** sekmesinden yükleyebilirsiniz."
+            )
+        with col_plan:
+            render_theme_plan_box(selected_key, compact=False)
     else:
         for act in reversed(filtered):
-            render_activity_card(act)
+            render_activity_with_plan(act)
 
 elif selected_key == "agac":
     st.subheader("🌳 Dere Kenarı Yeşil Koridor — Ağaç Takip Çizelgesi")
@@ -351,12 +537,63 @@ elif selected_key == "agac":
         "Kiraz ilçesinde yerli türlerle oluşturulan **10/C Yeşil Koridoru** fidanları isimsiz numaralarla takip edilir. "
         "Her fidan için tek cümlelik bir sağlıklı yaşam sözü kaydedilir."
     )
-    if trees:
-        df = pd.DataFrame(trees)
-        df.columns = ["Ağaç No", "Tür", "Dikim Tarihi", "Durum", "Sağlıklı Yaşam Sözü"]
-        st.dataframe(df, use_container_width=True, hide_index=True)
-    else:
-        st.info("Henüz ağaç kaydı bulunmuyor.")
+
+    col_list, col_plan = st.columns([1.35, 1], gap="large")
+    with col_list:
+        if trees:
+            df = pd.DataFrame(trees)
+            df.columns = ["Ağaç No", "Ağaç Adı / Tür", "Dikim Tarihi", "Durum", "Sağlıklı Yaşam Sözü"]
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            st.info("Henüz ağaç kaydı bulunmuyor.")
+
+        with st.expander("👩‍🏫 Ağaç ve Söz Ekle / Çıkar (Öğretmen Yönetimi)", expanded=False):
+            tree_pin = st.text_input("Öğretmen Erişim Kodu", type="password", key="tree_pin")
+            if tree_pin != get_teacher_pin():
+                if tree_pin:
+                    st.error("Hatalı erişim kodu.")
+                st.caption("Ağaç eklemek veya çıkarmak için öğretmen erişim kodunu girin.")
+            else:
+                st.success("Doğrulama başarılı.")
+                with st.form("add_tree_form", clear_on_submit=True):
+                    st.markdown("**➕ Yeni Ağaç ve Söz Ekle**")
+                    next_num = f"10/C-{len(trees) + 1:02d}"
+                    agac_no = st.text_input("Ağaç Numarası", value=next_num)
+                    agac_tur = st.text_input("Ağaç Adı / Tür", placeholder="Örn: Kızılağaç (Alnus glutinosa)")
+                    dikim_tar = st.text_input("Dikim Tarihi", value=date.today().strftime("%d.%m.%Y"))
+                    agac_durum = st.selectbox("Durum", ["Canlı", "Bakımda", "Yenilenecek"])
+                    agac_soz = st.text_input("Verilen Sağlıklı Yaşam Sözü", placeholder="Örn: Her gün 15 dakika yürüyüş yapacağım.")
+                    add_tree_btn = st.form_submit_button("Ağacı ve Sözü Ekle", type="primary")
+
+                if add_tree_btn:
+                    if not agac_tur.strip() or not agac_soz.strip():
+                        st.error("Lütfen ağaç adını ve verilen sözü yazın.")
+                    else:
+                        trees.append({
+                            "agac_no": agac_no.strip(),
+                            "tur": agac_tur.strip(),
+                            "dikim_tarihi": dikim_tar.strip(),
+                            "durum": agac_durum,
+                            "soz": agac_soz.strip(),
+                        })
+                        save_json(TREES_FILE, trees)
+                        st.success(f"{agac_no} eklendi!")
+                        st.rerun()
+
+                if trees:
+                    st.markdown("---")
+                    st.markdown("**🗑️ Kayıtlı Ağaç / Söz Çıkar**")
+                    del_options = [f"{i} | {t['agac_no']} – {t['tur']} ({t['soz'][:40]}...)" for i, t in enumerate(trees)]
+                    del_choice = st.selectbox("Çıkarılacak Kaydı Seçin", options=del_options)
+                    if st.button("Seçili Ağacı Çıkar", type="secondary"):
+                        del_idx = int(del_choice.split(" | ")[0])
+                        removed = trees.pop(del_idx)
+                        save_json(TREES_FILE, trees)
+                        st.warning(f"{removed['agac_no']} kaydı çıkarıldı.")
+                        st.rerun()
+
+    with col_plan:
+        render_theme_plan_box("tema4", compact=False)
 
 elif selected_key == "qr":
     st.subheader("📱 Statik QR Kod Merkezi (Bölüm 17)")
@@ -366,8 +603,8 @@ elif selected_key == "qr":
     )
     base_url = st.text_input(
         "Yayınlanan Site Adresi (URL)",
-        value="https://gelecege-iz-birak-10c.streamlit.app",
-        help="Örn: https://kullaniciadi-proje.streamlit.app",
+        value="https://kirazanadolulisesiyesilay10c.streamlit.app",
+        help="Örn: https://kirazanadolulisesiyesilay10c.streamlit.app",
     ).rstrip("/")
 
     qr_targets = [
@@ -399,13 +636,13 @@ elif selected_key == "qr":
                 )
 
 elif selected_key == "ogretmen":
-    st.subheader("👩‍🏫 Öğretmen Haftalık Video & Resim Ekleme Paneli")
+    st.subheader("👩‍🏫 Öğretmen Haftalık Video, Resim & Rapor Ekleme Paneli")
     st.write(
-        "Haftalık etkinlik videolarını (`.mp4`) ve fotoğraflarını (`.jpg`, `.png`) buradan ekleyebilirsiniz. "
+        "Haftalık etkinlik videolarını (`.mp4`), fotoğraflarını (`.jpg`, `.png`) ve isteğe bağlı Word etkinlik raporunu (`.docx`) buradan ekleyebilirsiniz. "
         "KVKK gereği öğrenci tam adları veya izinsiz yüz görüntüleri yüklemeyiniz."
     )
 
-    pin_input = st.text_input("Öğretmen Erişim Kodu", type="password")
+    pin_input = st.text_input("Öğretmen Erişim Kodu", type="password", key="admin_pin")
     if pin_input != get_teacher_pin():
         if pin_input:
             st.error("Hatalı erişim kodu.")
@@ -423,13 +660,14 @@ elif selected_key == "ogretmen":
             aciklama_str = st.text_area("Kısa Açıklama (İsimsiz)", placeholder="Etkinliğin amacı ve öne çıkan çıktılar...")
             up_videos = st.file_uploader("Video Yükle (.mp4, .mov, .webm)", type=["mp4", "mov", "webm"], accept_multiple_files=True)
             up_images = st.file_uploader("Fotoğraf / Afiş Yükle (.jpg, .jpeg, .png, .webp)", type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True)
+            up_docs = st.file_uploader("Etkinlik Word Dosyası Ekle (.docx, isteğe bağlı)", type=["docx"], accept_multiple_files=True)
             submitted = st.form_submit_button("Etkinliği Yayınla", type="primary")
 
         if submitted:
             if not baslik_str.strip():
                 st.error("Lütfen bir etkinlik başlığı girin.")
-            elif not up_videos and not up_images:
-                st.error("Lütfen en az bir video veya fotoğraf dosyası seçin.")
+            elif not up_videos and not up_images and not up_docs:
+                st.error("Lütfen en az bir video, fotoğraf veya Word dosyası seçin.")
             else:
                 saved_vids = []
                 for vf in up_videos or []:
@@ -447,6 +685,14 @@ elif selected_key == "ogretmen":
                         f.write(imf.getbuffer())
                     saved_imgs.append(f"media/images/{fname}")
 
+                saved_docs = []
+                for df_file in up_docs or []:
+                    fname = safe_filename(df_file.name)
+                    out_p = DOCS_DIR / fname
+                    with open(out_p, "wb") as f:
+                        f.write(df_file.getbuffer())
+                    saved_docs.append(f"media/docs/{fname}")
+
                 t_info = THEME_MAP[tema_choice]
                 new_entry = {
                     "id": f"act-{uuid.uuid4().hex[:6]}",
@@ -458,6 +704,7 @@ elif selected_key == "ogretmen":
                     "aciklama": aciklama_str.strip(),
                     "videolar": saved_vids,
                     "resimler": saved_imgs,
+                    "dokumanlar": saved_docs,
                     "tarih": date.today().isoformat(),
                 }
                 activities.append(new_entry)
@@ -468,17 +715,21 @@ elif selected_key == "ogretmen":
         st.divider()
         st.markdown("#### 💾 Kalıcı Yedekleme (GitHub Senkronizasyonu)")
         st.caption(
-            "Streamlit Cloud üzerinde eklediğiniz dosyalar sunucu yeniden başladığında sıfırlanabilir. "
+            "Streamlit Cloud üzerinde eklediğiniz etkinlikler, ağaç kayıtları ve medya dosyaları sunucu yeniden başladığında sıfırlanabilir. "
             "Kalıcı olması için aşağıdaki ZIP yedeğini indirip GitHub deponuza (`data/` ve `media/`) yükleyebilirsiniz."
         )
         zip_buf = io.BytesIO()
         with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
             if DATA_FILE.exists():
                 zf.write(DATA_FILE, "data/activities.json")
+            if TREES_FILE.exists():
+                zf.write(TREES_FILE, "data/trees.json")
             for p in VIDEO_DIR.glob("*"):
                 zf.write(p, f"media/videos/{p.name}")
             for p in IMAGE_DIR.glob("*"):
                 zf.write(p, f"media/images/{p.name}")
+            for p in DOCS_DIR.glob("*"):
+                zf.write(p, f"media/docs/{p.name}")
         st.download_button(
             "📦 Güncel İçerik Yedeğini İndir (.zip)",
             data=zip_buf.getvalue(),
@@ -495,9 +746,9 @@ elif selected_key == "gizlilik":
         **Kapsam:** İzmir Yeşilay Sağlıklı Yaşam Ligi (2026–2027)  
 
         #### Gizlilik İlkelerimiz (Bölüm 11.1)
-        - **Hesap ve Üyelik Yok:** Ziyaretçilerden giriş, e-posta, ad-soyad veya telefon numarası istenmez.
-        - **İzleyici / Çerez Yok:** Reklam, analitik veya üçüncü taraf takip pikseli kullanılmaz.
-        - **Üçüncü Taraf Kaynak Yok:** Yazı tipleri ve görseller yerel olarak sunulur.
-        - **İsimsiz ve Onaylı İçerik:** Yalnızca okul onaylı ve veli izinli görseller/videolar paylaşılır.
+- **Hesap ve Üyelik Yok:** Ziyaretçilerden giriş, e-posta, ad-soyad veya telefon numarası istenmez.
+- **İzleyici / Çerez Yok:** Reklam, analitik veya üçüncü taraf takip pikseli kullanılmaz.
+- **Üçüncü Taraf Kaynak Yok:** Yazı tipleri ve görseller yerel olarak sunulur.
+- **İsimsiz ve Onaylı İçerik:** Yalnızca okul onaylı ve veli izinli görseller/videolar paylaşılır.
         """
     )
