@@ -549,14 +549,14 @@ st.markdown(
     /* Video olcekleme (tum Streamlit surumlerinde kesin boyut siniri) */
     .stApp [data-testid="stVideo"],
     .stApp [data-testid="stElementContainer"]:has(video) {
-        max-width: 460px !important;
+        max-width: 540px !important;
         margin: 0.4rem auto !important;
     }
     .stApp [data-testid="stElementContainer"] video,
     .stApp [data-testid="stVideo"] video,
     .stApp video {
-        height: 320px !important;
-        max-height: 320px !important;
+        height: 460px !important;
+        max-height: 460px !important;
         width: auto !important;
         max-width: 100% !important;
         margin: 0 auto !important;
@@ -619,8 +619,8 @@ st.markdown(
         .stApp [data-testid="stElementContainer"] video,
         .stApp [data-testid="stVideo"] video,
         .stApp video {
-            height: 240px !important;
-            max-height: 240px !important;
+            height: 340px !important;
+            max-height: 340px !important;
         }
         .yesilay-table-wrap {
             -webkit-overflow-scrolling: touch;
