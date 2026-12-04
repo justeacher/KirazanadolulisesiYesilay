@@ -1,3 +1,4 @@
+import html
 import io
 import json
 import os
@@ -7,7 +8,6 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
-import pandas as pd
 import qrcode
 import streamlit as st
 
@@ -34,6 +34,7 @@ DOCS_DIR.mkdir(parents=True, exist_ok=True)
 THEMES = [
     {
         "id": "tema1",
+        "no": "01",
         "ad": "Tema 1 – Sorumluluk ve İyilik Hâli",
         "iz": "İyilik İzi",
         "simge": "🔗",
@@ -54,6 +55,7 @@ THEMES = [
     },
     {
         "id": "tema2",
+        "no": "02",
         "ad": "Tema 2 – Sağlıklı Yaşamda Hareket",
         "iz": "Adım İzi",
         "simge": "👣",
@@ -75,6 +77,7 @@ THEMES = [
     },
     {
         "id": "tema3",
+        "no": "03",
         "ad": "Tema 3 – YeşilFest",
         "iz": "Paylaşım İzi",
         "simge": "🚩",
@@ -95,10 +98,11 @@ THEMES = [
     },
     {
         "id": "tema4",
+        "no": "04",
         "ad": "Tema 4 – Geleceğe İz Bırak",
         "iz": "Yeşil İz",
         "simge": "🌿",
-        "donem": "11 Kasım 2026 – Mayıs 2027",
+        "donem": "4–22 Ocak 2027 (Dikim: 11 Kas 2026 – May 2027)",
         "ozet": "Dere Kenarı Yeşil Koridor fidan dikimi, Tohumdan Yarınlara köşesi, 2036 Zaman Kapsülü ve Miras Devri.",
         "amac": "Öğrencilerin geleceğe yönelik olumlu hedefler geliştirmelerini ve okulda/ilçede sürdürülebilir, kalıcı bir iz bırakmalarını sağlamak.",
         "etkinlikler": [
@@ -117,6 +121,7 @@ THEMES = [
     },
     {
         "id": "tema5",
+        "no": "05",
         "ad": "Tema 5 – Sağlıklı Yaşamda Sanat",
         "iz": "Renk İzi",
         "simge": "🎨",
@@ -136,6 +141,7 @@ THEMES = [
     },
     {
         "id": "tema6",
+        "no": "06",
         "ad": "Tema 6 – Dijital Denge",
         "iz": "Denge İzi",
         "simge": "⚖️",
@@ -156,17 +162,24 @@ THEMES = [
 ]
 THEME_MAP = {t["id"]: t for t in THEMES}
 
+PHASES = [
+    ("1 · Hazırlık ve Başlangıç", "19 Ekim – 13 Kasım 2026", "Ön test, ekipler, logo/slogan ve ilk fidan dikimi"),
+    ("2 · Altı Tema Uygulaması", "23 Kasım 2026 – 26 Şubat 2027", "Sınıf, okul ve ilçe düzeyinde 6 tema etkinlikleri"),
+    ("3 · Değerlendirme", "1 – 5 Mart 2027", "Son test, yaşama oranı ölçümü ve etki infografiği"),
+    ("4 · İl Finali & Miras", "15 Mart – Mayıs 2027", "Kapanış filmi, il finali ve 9. sınıflara miras devri"),
+]
+
 ROADMAP_STEPS = [
-    {"Adım": "1. Başlangıç", "Dönem": "7–13 Kasım 2026", "Çalışma": "Proje tanıtımı, başlangıç anketi, 7 öğrenci ekibinin kurulması, logo/slogan oylaması"},
-    {"Adım": "2. İlk Dikim", "Dönem": "11–13 Kasım 2026", "Çalışma": "Millî Ağaçlandırma Günü – Dere Kenarı Yeşil Koridor ilk fidan dikimi ve numaralandırma"},
-    {"Adım": "3. Kimlik & QR", "Dönem": "16–20 Kasım 2026", "Çalışma": "İz Haritası panosu, afişler ve KVKK dostu QR altyapısının kurulması"},
-    {"Adım": "4. Tema 1", "Dönem": "23–27 Kasım 2026", "Çalışma": "İyilik Zinciri, Teşekkür Kutusu ve Sağlıklı Yaşam Dedektifleri gözlem raporu"},
-    {"Adım": "5. Tema 2", "Dönem": "30 Kas–11 Ara 2026", "Çalışma": "10/C Hareket Festivali, Okul Hareket Haritası ve Ders Arası 5 Dakika"},
-    {"Adım": "6. Tema 3", "Dönem": "14–31 Aralık 2026", "Çalışma": "YeşilFest, Karar Labirenti, QR İz Avı ve Festival Tanıtım Videosu"},
-    {"Adım": "7. Tema 4 & Bildirge", "Dönem": "4–22 Ocak 2027", "Çalışma": "Bitki köşesi, 2036 Zaman Kapsülü, ağaç ilk izleme ve Kiraz Gençlik Bildirgesi"},
-    {"Adım": "8. Tema 5", "Dönem": "8–19 Şubat 2027", "Çalışma": "Konuşan Sergi (QR sesli/yazılı) ve Forum Tiyatrosu"},
-    {"Adım": "9. Tema 6", "Dönem": "22–26 Şubat 2027", "Çalışma": "Çevrimdışı Kulüp, Telefonsuz Masa Köşeleri ve Dijital Denge Sözleşmesi"},
-    {"Adım": "10. Ölçüm & Final", "Dönem": "Mart–Mayıs 2027", "Çalışma": "Bitiş anketi, yaşama oranı raporu, 90 sn kapanış filmi ve 9. sınıflara Miras Devri"},
+    ["1. Başlangıç", "7–13 Kasım 2026", "Proje tanıtımı, başlangıç anketi, 7 öğrenci ekibinin kurulması, logo/slogan oylaması"],
+    ["2. İlk Dikim", "11–13 Kasım 2026", "Millî Ağaçlandırma Günü – Dere Kenarı Yeşil Koridor ilk fidan dikimi ve numaralandırma"],
+    ["3. Kimlik & QR", "16–20 Kasım 2026", "İz Haritası panosu, afişler ve KVKK dostu QR altyapısının kurulması"],
+    ["4. Tema 1", "23–27 Kasım 2026", "İyilik Zinciri, Teşekkür Kutusu ve Sağlıklı Yaşam Dedektifleri gözlem raporu"],
+    ["5. Tema 2", "30 Kas–11 Ara 2026", "10/C Hareket Festivali, Okul Hareket Haritası ve Ders Arası 5 Dakika"],
+    ["6. Tema 3", "14–31 Aralık 2026", "YeşilFest, Karar Labirenti, QR İz Avı ve Festival Tanıtım Videosu"],
+    ["7. Tema 4 & Bildirge", "4–22 Ocak 2027", "Bitki köşesi, 2036 Zaman Kapsülü, ağaç ilk izleme ve Kiraz Gençlik Bildirgesi"],
+    ["8. Tema 5", "8–19 Şubat 2027", "Konuşan Sergi (QR sesli/yazılı) ve Forum Tiyatrosu"],
+    ["9. Tema 6", "22–26 Şubat 2027", "Çevrimdışı Kulüp, Telefonsuz Masa Köşeleri ve Dijital Denge Sözleşmesi"],
+    ["10. Ölçüm & Final", "Mart–Mayıs 2027", "Bitiş anketi, yaşama oranı raporu, 90 sn kapanış filmi ve 9. sınıflara Miras Devri"],
 ]
 
 DEFAULT_WORD_SUMMARY = {
@@ -241,27 +254,43 @@ def make_qr_bytes(url: str) -> bytes:
     )
     qr.add_data(url)
     qr.make(fit=True)
-    img = qr.make_image(fill_color="#1B2A20", back_color="#FFFFFF")
+    img = qr.make_image(fill_color="#0F4C29", back_color="#FFFFFF")
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
 
 
-def render_theme_plan_box(theme_id: str, compact: bool = False):
+def render_html_table(headers: list[str], rows: list[list[str]]):
+    th_html = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
+    tr_html = ""
+    for r in rows:
+        tds = "".join(f"<td>{html.escape(str(cell))}</td>" for cell in r)
+        tr_html += f"<tr>{tds}</tr>"
+    table_html = f"""
+    <div class="yesilay-table-wrap">
+        <table class="yesilay-table">
+            <thead><tr>{th_html}</tr></thead>
+            <tbody>{tr_html}</tbody>
+        </table>
+    </div>
+    """
+    st.markdown(table_html, unsafe_allow_html=True)
+
+
+def render_theme_plan_box(theme_id: str):
     t = THEME_MAP.get(theme_id)
     if not t:
         return
     with st.container(border=True):
         st.markdown(f"### 📋 Tema Planı: {t['simge']} {t['iz']}")
-        st.caption(f"📅 **Dönem:** {t['donem']}")
+        st.markdown(f'<span class="yesilay-badge">📅 {html.escape(t["donem"])}</span>', unsafe_allow_html=True)
         st.markdown(f"**Amaç:** {t['amac']}")
         st.markdown("**Planlanan Etkinlikler:**")
         for et in t["etkinlikler"]:
             st.markdown(f"- {et}")
-        if not compact:
-            st.markdown("**Uygulama Adımları:**")
-            for idx, adim in enumerate(t["adimlar"], 1):
-                st.markdown(f"{idx}. {adim}")
+        st.markdown("**Uygulama Adımları:**")
+        for idx, adim in enumerate(t["adimlar"], 1):
+            st.markdown(f"{idx}. {adim}")
         st.markdown(f"**Beklenen Ürün / Kanıt:** {t['kanit']}")
 
 
@@ -269,7 +298,7 @@ def render_word_summary_box(word_data: dict | None = None):
     wd = word_data or DEFAULT_WORD_SUMMARY
     with st.container(border=True):
         st.markdown("### 📄 Etkinlik ve Farkındalık Raporu (Word Özeti)")
-        st.caption("T.C. Millî Eğitim Bakanlığı • Yeşilay İzmir Sağlıklı Yaşam Ligi")
+        st.caption("T.C. Millî Eğitim Bakanlığı • İzmir Yeşilay Sağlıklı Yaşam Ligi")
         c1, c2 = st.columns(2)
         c1.markdown(f"**Okul:** {wd.get('okul', '-')}")
         c1.markdown(f"**Takım Adı:** {wd.get('takim', '-')}")
@@ -287,7 +316,7 @@ def render_word_summary_box(word_data: dict | None = None):
 
 
 def render_activity_media_only(act: dict):
-    st.markdown(f"**{act.get('hafta', '')}** · `{act.get('iz_adi', '')}`")
+    st.markdown(f'<span class="yesilay-badge">{html.escape(act.get("hafta", ""))} · {html.escape(act.get("iz_adi", ""))}</span>', unsafe_allow_html=True)
     st.subheader(act.get("baslik", "Etkinlik"))
     if act.get("aciklama"):
         st.write(act["aciklama"])
@@ -329,65 +358,151 @@ def render_activity_media_only(act: dict):
 
 def render_activity_with_plan(act: dict):
     with st.container(border=True):
-        col_media, col_plan = st.columns([1.25, 1], gap="large")
+        col_media, col_plan = st.columns([1.2, 1], gap="large")
         with col_media:
             render_activity_media_only(act)
         with col_plan:
             if act.get("word_ozet"):
                 render_word_summary_box(act["word_ozet"])
             else:
-                render_theme_plan_box(act.get("tema_id", "tema1"), compact=False)
+                render_theme_plan_box(act.get("tema_id", "tema1"))
 
 
-# --- CSS (local only, zero external CDN) ---
+def navigate_to(page_key: str):
+    st.query_params["sayfa"] = page_key
+    st.session_state["nav_radio"] = page_key
+    st.rerun()
+
+
+# --- İzmir Yeşilay Sağlıklı Yaşam Ligi Ortak Tasarım & Tam Açık Tema CSS ---
 st.markdown(
     """
     <style>
-    .stApp {
-        background-color: #F6FAF6 !important;
-        color: #16241B !important;
+    /* Genel sayfa ve metin kontrastlari */
+    html, body, .stApp, [data-testid="stAppViewContainer"], .main {
+        background-color: #F4F8F5 !important;
+        color: #142419 !important;
     }
     [data-testid="stHeader"] {
-        background-color: rgba(246, 250, 246, 0.92) !important;
+        background-color: #F4F8F5 !important;
+        border-bottom: 1px solid #DCE8DF;
     }
     [data-testid="stSidebar"] {
-        background-color: #E9F2EA !important;
-        color: #16241B !important;
+        background-color: #E8F2EB !important;
+        border-right: 1px solid #CFE2D4;
     }
     [data-testid="stSidebar"] * {
-        color: #16241B !important;
+        color: #12281A !important;
     }
-    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp li, .stApp label, .stApp span {
-        color: #16241B;
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+        color: #0F4C29 !important;
     }
-    [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
-        color: #143D23 !important;
+    .stApp p, .stApp li, .stApp label, .stApp span, .stApp div {
+        color: #1A2B20;
     }
-    [data-testid="stVerticalBlockBorderWrapper"] {
+    /* Expander karanlik tema bozulmasini tamamen engelle */
+    [data-testid="stExpander"], [data-testid="stExpander"] details, [data-testid="stExpander"] summary {
         background-color: #FFFFFF !important;
-        border-color: #CFE0D2 !important;
+        color: #0F4C29 !important;
+        border-color: #C9DFCE !important;
         border-radius: 10px !important;
     }
+    [data-testid="stExpander"] summary:hover {
+        background-color: #EDF6EF !important;
+    }
+    [data-testid="stExpander"] summary p {
+        color: #0F4C29 !important;
+        font-weight: 600 !important;
+    }
+    /* Kartlar ve Metrikler */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #CFE2D4 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 2px 6px rgba(15, 76, 41, 0.04);
+    }
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #CFE2D4 !important;
+        border-radius: 10px !important;
+        padding: 0.75rem 1rem !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #157A3D !important;
+        font-weight: 700 !important;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #355240 !important;
+    }
+    /* Hero ve Rozetler */
+    .yesilay-hero {
+        background: linear-gradient(135deg, #0F4C29 0%, #157A3D 100%);
+        padding: 1.4rem 1.75rem;
+        border-radius: 14px;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(15, 76, 41, 0.12);
+    }
+    .yesilay-hero h1, .yesilay-hero p, .yesilay-hero span, .yesilay-hero div {
+        color: #FFFFFF !important;
+    }
+    .yesilay-badge {
+        display: inline-block;
+        background-color: #E3F1E7 !important;
+        color: #0F4C29 !important;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+    }
     .kvkk-banner {
-        background-color: #E2F0E5 !important;
-        color: #143620 !important;
-        border-left: 4px solid #1B6B3A;
-        padding: 0.75rem 1rem;
-        border-radius: 6px;
-        font-size: 0.94rem;
+        background-color: #E6F3EA !important;
+        color: #0F4C29 !important;
+        border-left: 4px solid #157A3D;
+        padding: 0.65rem 1rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
         margin-bottom: 1rem;
     }
     .kvkk-banner strong {
-        color: #143620 !important;
+        color: #0F4C29 !important;
     }
-    .slogan-box {
-        font-style: italic;
-        color: #1B6B3A !important;
+    /* Ozel HTML Tablolar (st.dataframe yerine asla kararmaz) */
+    .yesilay-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 10px;
+        border: 1px solid #CFE2D4;
+        background-color: #FFFFFF;
+        margin-bottom: 1rem;
+    }
+    .yesilay-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+        background-color: #FFFFFF !important;
+    }
+    .yesilay-table thead tr {
+        background-color: #157A3D !important;
+    }
+    .yesilay-table th {
+        color: #FFFFFF !important;
+        text-align: left;
+        padding: 0.7rem 0.9rem;
         font-weight: 600;
-        font-size: 1.05rem;
     }
+    .yesilay-table td {
+        color: #1A2B20 !important;
+        padding: 0.65rem 0.9rem;
+        border-bottom: 1px solid #E5EFE7;
+        vertical-align: top;
+    }
+    .yesilay-table tbody tr:nth-child(even) {
+        background-color: #F7FBF8 !important;
+    }
+    /* Buton ve Form Kontrastlari */
     button[kind="primary"] {
-        background-color: #1B6B3A !important;
+        background-color: #157A3D !important;
         color: #FFFFFF !important;
         border: none !important;
     }
@@ -396,15 +511,23 @@ st.markdown(
     }
     button[kind="secondary"] {
         background-color: #FFFFFF !important;
-        color: #1B6B3A !important;
-        border: 1px solid #1B6B3A !important;
+        color: #157A3D !important;
+        border: 1px solid #157A3D !important;
     }
+    button[kind="secondary"] * {
+        color: #157A3D !important;
+    }
+    input, textarea, select {
+        background-color: #FFFFFF !important;
+        color: #142419 !important;
+    }
+    /* Video olcekleme */
     div[data-testid="stVideo"] {
         max-width: 100% !important;
         margin: 0.5rem auto !important;
     }
     div[data-testid="stVideo"] video {
-        max-height: 440px !important;
+        max-height: 430px !important;
         width: 100% !important;
         object-fit: contain !important;
         border-radius: 10px !important;
@@ -420,9 +543,12 @@ qp_page = st.query_params.get("sayfa", "ana")
 if qp_page not in PAGES:
     qp_page = "ana"
 
+if "nav_radio" not in st.session_state:
+    st.session_state["nav_radio"] = qp_page
+
 with st.sidebar:
     if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=160)
+        st.image(str(LOGO_PATH), width=150)
     st.markdown("### Geleceğe İz Bırak")
     st.caption("Kiraz Anadolu Lisesi • 10/C | İzmir Yeşilay Sağlıklı Yaşam Ligi (2026–2027)")
 
@@ -430,30 +556,35 @@ with st.sidebar:
     selected_key = st.radio(
         "Bölümler",
         options=page_keys,
-        index=page_keys.index(qp_page),
+        key="nav_radio",
         format_func=lambda k: PAGES[k],
     )
     if selected_key != qp_page:
         st.query_params["sayfa"] = selected_key
 
     st.divider()
+    st.markdown("🔗 [İzmir Yeşilay Sağlıklı Yaşam Ligi](https://izmiryesilaysaglikliyasamligi.com/)")
     st.caption("🔒 Bu sitede kişisel veri, çerez veya konum takibi toplanmaz.")
 
 activities = load_json(DATA_FILE, [])
 trees = load_json(TREES_FILE, [])
 
-# --- Header ---
-h_col1, h_col2 = st.columns([1, 5], vertical_alignment="center")
+# --- Yeşilay Ortak Hero Üst Alanı ---
+h_col1, h_col2 = st.columns([1, 5.2], vertical_alignment="center")
 with h_col1:
     if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=110)
+        st.image(str(LOGO_PATH), width=115)
 with h_col2:
-    st.title("GELECEĞE İZ BIRAK — 10/C")
     st.markdown(
-        '<div class="slogan-box">“Sağlıklı birey, güçlü gelecek, bilinçli toplum.”</div>',
+        """
+        <div class="yesilay-hero">
+            <div style="font-size:0.85rem; opacity:0.9; letter-spacing:0.5px;">İZMİR YEŞİLAY SAĞLIKLI YAŞAM LİGİ · 2026–2027 · KİRAZ ANADOLU LİSESİ</div>
+            <h1 style="margin:0.2rem 0 0.3rem 0; font-size:1.85rem;">GELECEĞE İZ BIRAK — 10/C</h1>
+            <div style="font-size:1.02rem; font-style:italic;">“Daha sağlıklı, daha güçlü yarınlar.” · Sağlıklı birey, güçlü gelecek, bilinçli toplum.</div>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
-    st.caption("Kiraz Anadolu Lisesi • İzmir Yeşilay Sağlıklı Yaşam Ligi • 2026–2027")
 
 st.markdown(
     '<div class="kvkk-banner">🔒 <strong>KVKK Dostu Dijital Portfolyo:</strong> Bu sayfada öğrenci adı, kimlik bilgisi, çerez veya ziyaretçi takibi bulunmaz. Tüm içerikler okul onaylıdır.</div>',
@@ -462,7 +593,6 @@ st.markdown(
 
 # --- Page Routing ---
 if selected_key == "ana":
-    st.subheader("🗺️ İz Haritası & Etki Paneli")
     total_acts = len(activities)
     total_videos = sum(len(a.get("videolar", [])) for a in activities)
     total_imgs = sum(len(a.get("resimler", [])) for a in activities)
@@ -474,34 +604,42 @@ if selected_key == "ana":
     k3.metric("Etkinlik Fotoğrafı", total_imgs)
     k4.metric("Dere Kenarı Canlı Fidan", f"{alive_trees} / {len(trees)}")
 
-    st.markdown("#### 🧭 Proje Yol Haritası (Adım Adım Uygulama Takvimi)")
-    with st.expander("2026–2027 Yıllık Proje Adımlarını Görüntüle (10 Aşama)", expanded=True):
-        st.dataframe(pd.DataFrame(ROADMAP_STEPS), use_container_width=True, hide_index=True)
+    st.markdown("#### 🧭 Proje Akış Planı (4 Ana Aşama)")
+    p_cols = st.columns(4)
+    for idx, (p_title, p_date, p_desc) in enumerate(PHASES):
+        with p_cols[idx]:
+            with st.container(border=True):
+                st.markdown(f"**{p_title}**")
+                st.caption(f"📅 {p_date}")
+                st.write(p_desc)
 
-    st.markdown("#### 📄 İlk Etkinlik Dosyası (Word Özeti) ve Öne Çıkan Video")
+    st.markdown("#### 📅 10 Adımlı Yıllık Uygulama Takvimi")
+    render_html_table(["Adım", "Dönem", "Çalışma"], ROADMAP_STEPS)
+
+    st.markdown("#### 📄 İlk Etkinlik Videosu ve Etkinlik Dosyası (Word Özeti)")
     home_col_vid, home_col_word = st.columns([1.15, 1], gap="large")
     with home_col_vid:
         with st.container(border=True):
             if activities:
-                # İlk veya en güncel etkinliği öne çıkar
-                featured = activities[0]
-                render_activity_media_only(featured)
+                render_activity_media_only(activities[0])
             else:
                 st.info("Henüz etkinlik eklenmedi.")
     with home_col_word:
         render_word_summary_box(DEFAULT_WORD_SUMMARY)
 
-    st.markdown("#### 🧩 Altı Tema Yolculuğu")
+    st.markdown("#### 🧩 İki Dönem, Altı Tema")
     t_cols = st.columns(3)
     for idx, t in enumerate(THEMES):
         count = sum(1 for a in activities if a.get("tema_id") == t["id"])
         with t_cols[idx % 3]:
             with st.container(border=True):
+                st.markdown(f'<span class="yesilay-badge">Tema {t["no"]} · {html.escape(t["donem"])}</span>', unsafe_allow_html=True)
                 st.markdown(f"### {t['simge']} {t['iz']}")
                 st.markdown(f"**{t['ad']}**")
-                st.caption(f"📅 {t['donem']}")
                 st.write(t["ozet"])
                 st.caption(f"📁 Eklenen içerik: **{count}**")
+                if st.button("Temayı İncele →", key=f"go_{t['id']}", use_container_width=True):
+                    navigate_to(t["id"])
 
     st.divider()
     st.subheader("🎬 Tüm Haftalık Etkinlikler ve Tema Planları")
@@ -514,7 +652,7 @@ if selected_key == "ana":
 elif selected_key in THEME_MAP:
     t = THEME_MAP[selected_key]
     st.subheader(f"{t['simge']} {t['ad']} ({t['iz']})")
-    st.caption(f"Önerilen Uygulama Dönemi: {t['donem']}")
+    st.markdown(f'<span class="yesilay-badge">📅 Önerilen Uygulama Dönemi: {html.escape(t["donem"])}</span>', unsafe_allow_html=True)
     st.divider()
 
     filtered = [a for a in activities if a.get("tema_id") == selected_key]
@@ -526,7 +664,7 @@ elif selected_key in THEME_MAP:
                 "Etkinlik tamamlandığında **👩‍🏫 Öğretmen Haftalık Ekleme** sekmesinden yükleyebilirsiniz."
             )
         with col_plan:
-            render_theme_plan_box(selected_key, compact=False)
+            render_theme_plan_box(selected_key)
     else:
         for act in reversed(filtered):
             render_activity_with_plan(act)
@@ -541,13 +679,16 @@ elif selected_key == "agac":
     col_list, col_plan = st.columns([1.35, 1], gap="large")
     with col_list:
         if trees:
-            df = pd.DataFrame(trees)
-            df.columns = ["Ağaç No", "Ağaç Adı / Tür", "Dikim Tarihi", "Durum", "Sağlıklı Yaşam Sözü"]
-            st.dataframe(df, use_container_width=True, hide_index=True)
+            tree_rows = [
+                [t.get("agac_no", ""), t.get("tur", ""), t.get("dikim_tarihi", ""), t.get("durum", ""), t.get("soz", "")]
+                for t in trees
+            ]
+            render_html_table(["Ağaç No", "Ağaç Adı / Tür", "Dikim Tarihi", "Durum", "Sağlıklı Yaşam Sözü"], tree_rows)
         else:
             st.info("Henüz ağaç kaydı bulunmuyor.")
 
-        with st.expander("👩‍🏫 Ağaç ve Söz Ekle / Çıkar (Öğretmen Yönetimi)", expanded=False):
+        with st.container(border=True):
+            st.markdown("#### 👩‍🏫 Ağaç ve Söz Ekle / Çıkar (Öğretmen Yönetimi)")
             tree_pin = st.text_input("Öğretmen Erişim Kodu", type="password", key="tree_pin")
             if tree_pin != get_teacher_pin():
                 if tree_pin:
@@ -593,13 +734,12 @@ elif selected_key == "agac":
                         st.rerun()
 
     with col_plan:
-        render_theme_plan_box("tema4", compact=False)
+        render_theme_plan_box("tema4")
 
 elif selected_key == "qr":
     st.subheader("📱 Statik QR Kod Merkezi (Bölüm 17)")
     st.write(
-        "Uygulamanızı **Streamlit Community Cloud** veya okul sunucusunda yayınladıktan sonra "
-        "aşağıya site adresinizi yazın. Her pano ve tema için statik, reklamsız ve takipçisiz QR kodları PNG olarak indirebilirsiniz."
+        "Her pano ve tema için statik, reklamsız ve takipçisiz QR kodları PNG olarak indirip okul panolarına asabilirsiniz."
     )
     base_url = st.text_input(
         "Yayınlanan Site Adresi (URL)",
@@ -738,12 +878,12 @@ elif selected_key == "ogretmen":
         )
 
 elif selected_key == "gizlilik":
-    st.subheader("🔒 Hakkında ve KVKK Gizlilik Beyanı")
+    st.subheader("🔒 Hakkında, Lig Bağlantısı ve KVKK Gizlilik Beyanı")
     st.markdown(
         """
         **Proje:** Geleceğe İz Bırak – 10/C Sağlıklı Yaşam Projesi  
         **Okul / Sınıf:** Kiraz Anadolu Lisesi • 10/C  
-        **Kapsam:** İzmir Yeşilay Sağlıklı Yaşam Ligi (2026–2027)  
+        **Ana Program:** [İzmir Yeşilay Sağlıklı Yaşam Ligi (2026–2027)](https://izmiryesilaysaglikliyasamligi.com/)  
 
         #### Gizlilik İlkelerimiz (Bölüm 11.1)
 - **Hesap ve Üyelik Yok:** Ziyaretçilerden giriş, e-posta, ad-soyad veya telefon numarası istenmez.
